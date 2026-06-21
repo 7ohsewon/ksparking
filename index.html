@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>광신대학교 주차권 신청/변경</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+    <div class="container">
+        <button id="themeToggle" class="theme-toggle" aria-label="다크 모드 전환">
+            🌙
+        </button>
+        <header>
+            <div class="logo">광신대학교</div>
+            <h1>주차권 신청 및 변경</h1>
+            <p class="subtitle">정기권(재학생, 교원, 직원, 부설기관 등) 신규 등록 및 차량 번호 변경</p>
+        </header>
+
+        <form id="parkingForm">
+            <div class="form-group alert-box">
+                <p><strong>[안내]</strong> 교내 주차장 이용을 원하시면 신청을 진행해 주시기 바랍니다. 미신청 시 일반인 주차비용이 발생합니다.</p>
+                <p class="small-text">정기권 결제는 별도 안내(카카오파크 등)를 참고해주세요.</p>
+            </div>
+
+            <div class="form-section">
+                <h3>1. 개인정보 수집 및 이용 동의</h3>
+                <div class="checkbox-group">
+                    <label class="custom-checkbox">
+                        <input type="checkbox" name="consent" value="동의함" required>
+                        <span class="checkmark"></span>
+                        광신대학교 차량 등록 및 관리를 위한 목적 및 수탁자 (주)케이엠파크에 정보 수집, 이용 등에 동의합니다. (필수)
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>2. 신청 정보</h3>
+                
+                <div class="form-group">
+                    <label>신청 구분 <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <label class="radio-btn"><input type="radio" name="app_type" value="신규등록" required> 신규등록</label>
+                        <label class="radio-btn"><input type="radio" name="app_type" value="번호변경" required> 번호변경</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>소속 <span class="required">*</span></label>
+                    <select name="affiliation" id="affiliation" required>
+                        <option value="" disabled selected>선택해주세요</option>
+                        <option value="교직원">교직원 (교수, 강사, 직원)</option>
+                        <option value="대학부">대학부 (재학생)</option>
+                        <option value="대학원">대학원 (재학생)</option>
+                        <option value="관련기관">대학 내 관련기관 (어린이집, 구내식당 등)</option>
+                        <option value="기타">기타</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>세부 소속 <span class="required">*</span></label>
+                    <select name="specific_affiliation" id="specific_affiliation" required>
+                        <option value="" disabled selected>선택해주세요</option>
+                        <option value="교원">교원 (강사포함)</option>
+                        <option value="직원">직원</option>
+                        <option value="학생">학생</option>
+                        <option value="기타">기타</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="name">신청자 이름 <span class="required">*</span></label>
+                    <input type="text" id="name" name="name" placeholder="홍길동" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">전화번호 <span class="required">*</span></label>
+                    <input type="tel" id="phone" name="phone" placeholder="- 없이 숫자만 입력 (예: 01012345678)" pattern="[0-9]{10,11}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="car_plate">차량번호 <span class="required">*</span></label>
+                    <input type="text" id="car_plate" name="car_plate" placeholder="예: 123가4567" required>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">
+                <span class="btn-text">신청하기</span>
+                <div class="spinner" style="display: none;"></div>
+            </button>
+        </form>
+    </div>
+
+    <!-- Modal -->
+    <div id="resultModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-icon" id="modalIcon">✓</div>
+            <h2 id="modalTitle">신청 완료</h2>
+            <p id="modalMessage">주차권 신청이 성공적으로 접수되었습니다.</p>
+            <button class="modal-btn" onclick="closeModal()">확인</button>
+        </div>
+    </div>
+
+    <script src="./app.js"></script>
+</body>
+</html>
